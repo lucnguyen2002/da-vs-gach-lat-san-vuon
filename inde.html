@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tin Tức Đá Tự Nhiên - Thanh Thanh Tùng Stone</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      /* RESET & CHUNG */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #f9f9f9;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 20px;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: 0.3s;
+      }
+      ul {
+        list-style: none;
+      }
+
+      /* HEADER STYLE - ĐÃ TỐI ƯU */
+      .minimal-header {
+        background: #ffffff;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        height: 80px;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+      }
+      .logo h1 {
+        font-size: 24px;
+        color: #2c3e50;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        font-weight: 800;
+      }
+      .logo h1 {
+        color: #fe7201; /* Màu cam thương hiệu */
+      }
+
+      .header-right {
+        display: flex;
+        align-items: center;
+        margin-left: 12px;
+      }
+
+      .btn-call {
+        background: #fe7201;
+        color: #fff !important;
+        padding: 10px 20px;
+        border-radius: 50px; /* Bo tròn hiện đại */
+        font-weight: 700;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 4px 10px rgba(254, 114, 1, 0.2);
+      }
+      .btn-call:hover {
+        background: #e66701;
+        transform: translateY(-2px);
+      }
+
+      /* NỘI DUNG CHÍNH */
+      main {
+        min-height: 600px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: #fff;
+        margin: 20px auto;
+        max-width: 1200px;
+        border-radius: 8px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.03);
+      }
+
+      /* FOOTER STYLE */
+      .main-footer {
+        background: #2c3e50;
+        color: #ecf0f1;
+        padding: 70px 0 20px;
+        margin-top: 50px;
+      }
+      .main-footer .container {
+        align-items: flex-start;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr; /* Chia cột đều hơn */
+        gap: 40px;
+      }
+      .footer-col h3 {
+        margin-bottom: 25px;
+        position: relative;
+        padding-bottom: 12px;
+        font-size: 18px;
+        text-transform: uppercase;
+      }
+      .footer-col h3::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 40px;
+        height: 3px;
+        background: #fe7201;
+      }
+      .footer-col p {
+        font-size: 14px;
+        opacity: 0.8;
+        margin-bottom: 15px;
+      }
+      .footer-col ul li {
+        margin-bottom: 12px;
+      }
+      .footer-col ul li a {
+        font-size: 14px;
+        opacity: 0.8;
+      }
+      .footer-col ul li a:hover {
+        color: #fe7201;
+        opacity: 1;
+        padding-left: 8px;
+      }
+      .social-links {
+        margin-top: 25px;
+        display: flex;
+        gap: 15px;
+      }
+      .social-links a {
+        font-size: 18px;
+        background: rgba(255, 255, 255, 0.1);
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+      }
+      .social-links a:hover {
+        background: #fe7201;
+      }
+      .footer-bottom {
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 50px;
+        padding-top: 25px;
+        font-size: 13px;
+        opacity: 0.6;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        .main-footer .container {
+          grid-template-columns: 1fr;
+        }
+        .btn-call span {
+          display: none; /* Ẩn chữ trên mobile cho gọn */
+        }
+        .logo h1 {
+          font-size: 18px;
+        }
+      }
+      /* ------------------------------------------------------------------------------------------------------------ */
+
+      .news-wrapper {
+        width: 100%;
+        padding: 50px 20px;
+        background: #f5f5f5;
+      }
+
+      .news-container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+      }
+
+      .news-thumbnail img {
+        width: 100%;
+        height: 450px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .news-content {
+        padding: 40px;
+      }
+
+      .news-content h1 {
+        font-size: 36px;
+        color: #2c3e50;
+        margin-bottom: 20px;
+        line-height: 1.4;
+      }
+
+      .news-meta {
+        display: flex;
+        gap: 20px;
+        font-size: 14px;
+        color: #777;
+        margin-bottom: 30px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 20px;
+      }
+
+      .news-content h2 {
+        font-size: 26px;
+        margin-top: 35px;
+        margin-bottom: 15px;
+        color: #fe7201;
+      }
+
+      .news-content p {
+        font-size: 17px;
+        line-height: 1.9;
+        margin-bottom: 20px;
+        color: #444;
+        text-align: justify;
+      }
+
+      .news-content ul {
+        margin: 20px 0;
+        padding-left: 20px;
+      }
+
+      .news-content ul li {
+        margin-bottom: 12px;
+        font-size: 17px;
+        color: #444;
+      }
+
+      .highlight-box {
+        background: #fff7ef;
+        border-left: 4px solid #fe7201;
+        padding: 20px;
+        border-radius: 6px;
+        margin: 30px 0;
+      }
+
+      .highlight-box p {
+        margin: 0;
+        font-weight: 500;
+      }
+
+      .contact-box {
+        background: #2c3e50;
+        color: #fff;
+        padding: 30px;
+        border-radius: 8px;
+        margin-top: 40px;
+      }
+
+      .contact-box h3 {
+        margin-bottom: 15px;
+        color: #fe7201;
+      }
+
+      .contact-box p {
+        color: #ecf0f1;
+        margin-bottom: 10px;
+      }
+
+      .contact-box a {
+        color: #fff;
+        font-weight: bold;
+      }
+
+      .web:hover {
+        color: #fe7201;
+      }
+
+      @media (max-width: 768px) {
+        .news-content {
+          padding: 25px;
+        }
+
+        .news-content h1 {
+          font-size: 28px;
+        }
+
+        .news-thumbnail img {
+          height: 250px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="minimal-header">
+      <div class="container">
+        <div class="logo">
+          <a href="https://thanhthanhtungstone.com/">
+            <h1>THANH THANH TÙNG STONE</h1>
+          </a>
+        </div>
+        <div class="header-right">
+          <a href="tel:0979298888" class="btn-call">
+            <i class="fa fa-phone"></i> <span>097 929 8888</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="news-wrapper">
+        <div class="news-container">
+          <div class="news-content">
+            <h1>
+              So sánh đá lát sân vườn và gạch lát sân – Nên chọn loại nào?
+            </h1>
+
+            <div class="news-meta">
+              <span><i class="fa fa-calendar"></i> 14/05/2026</span>
+              <span><i class="fa fa-user"></i> Thanh Thanh Tùng Stone</span>
+            </div>
+
+            <p>
+              Trong thiết kế sân vườn, biệt thự hay các công trình cảnh quan
+              ngoài trời, việc lựa chọn vật liệu lát nền luôn là yếu tố rất quan
+              trọng. Một loại vật liệu phù hợp không chỉ giúp tăng tính thẩm mỹ
+              cho không gian mà còn ảnh hưởng trực tiếp đến độ bền, khả năng
+              chống trơn và chi phí sử dụng lâu dài.
+            </p>
+
+            <p>
+              Hiện nay, hai dòng vật liệu phổ biến nhất trên thị trường là đá tự
+              nhiên lát sân vườn và gạch lát sân. Mỗi loại đều có ưu điểm riêng,
+              phù hợp với từng nhu cầu và ngân sách khác nhau. Tuy nhiên, trong
+              các công trình cao cấp như biệt thự, resort hay quán cafe sân
+              vườn, đá tự nhiên đang ngày càng được ưu tiên nhờ vẻ đẹp sang
+              trọng và độ bền vượt trội.
+            </p>
+
+            <p>
+              Vậy nên chọn đá lát sân vườn hay gạch lát sân? Hãy cùng Thanh
+              Thanh Tùng Stone phân tích chi tiết từng yếu tố để có cái nhìn
+              khách quan nhất.
+            </p>
+
+            <h2>1. Tính thẩm mỹ và giá trị không gian</h2>
+
+            <p>
+              Đá tự nhiên luôn mang lại cảm giác cao cấp và gần gũi với thiên
+              nhiên. Mỗi viên đá đều có màu sắc, đường vân và kết cấu riêng biệt
+              được hình thành qua hàng triệu năm địa chất. Chính điều này tạo
+              nên vẻ đẹp độc đáo mà vật liệu công nghiệp rất khó tái tạo hoàn
+              toàn.
+            </p>
+
+            <p>
+              Các dòng đá như đá bazan, đá xanh rêu, đá vàng dăm kết hay đá sọc
+              dưa hiện đang được ứng dụng rất nhiều cho sân biệt thự, hồ bơi và
+              khu nghỉ dưỡng nhờ vẻ đẹp tự nhiên và hiện đại.
+            </p>
+
+            <p>
+              Trong khi đó, gạch lát sân thường được sản xuất hàng loạt theo
+              khuôn mẫu công nghiệp nên họa tiết dễ bị lặp lại. Ban đầu có thể
+              đẹp mắt nhưng sau thời gian dài sử dụng, màu sắc và bề mặt thường
+              xuống cấp nhanh hơn đá tự nhiên.
+            </p>
+
+            <div class="highlight-box">
+              <p>
+                Với các công trình yêu cầu tính sang trọng và đẳng cấp lâu dài,
+                đá tự nhiên thường được đánh giá cao hơn nhờ vẻ đẹp bền vững
+                theo thời gian.
+              </p>
+            </div>
+
+            <h2>2. Độ bền và khả năng chịu lực</h2>
+
+            <p>
+              Một trong những lý do khiến đá tự nhiên được ưa chuộng là độ cứng
+              và khả năng chịu lực rất tốt. Các dòng đá tự nhiên có thể chịu
+              được tải trọng lớn, ít nứt vỡ và thích hợp với những khu vực
+              thường xuyên di chuyển như sân xe hơi, lối đi sân vườn hoặc khu
+              vực công cộng.
+            </p>
+
+            <p>
+              Đặc biệt, đá tự nhiên có khả năng chống chịu thời tiết cực kỳ hiệu
+              quả. Dù tiếp xúc trực tiếp với nắng, mưa hay độ ẩm cao trong thời
+              gian dài, đá vẫn giữ được màu sắc và kết cấu ổn định.
+            </p>
+
+            <p>
+              Ngược lại, nhiều loại gạch lát sân sau vài năm sử dụng có thể gặp
+              tình trạng bong men, nứt bề mặt hoặc phai màu do tác động từ môi
+              trường bên ngoài.
+            </p>
+
+            <ul>
+              <li>✔️ Độ bền cao hơn</li>
+              <li>✔️ Chịu tải trọng lớn tốt</li>
+              <li>✔️ Ít nứt vỡ theo thời gian</li>
+              <li>✔️ Chống chịu thời tiết tốt</li>
+              <li>✔️ Tuổi thọ sử dụng lâu dài</li>
+            </ul>
+
+            <h2>3. Khả năng chống trơn trượt</h2>
+
+            <p>
+              Đối với các khu vực ngoài trời như sân vườn, hồ bơi hoặc lối đi,
+              khả năng chống trơn luôn là tiêu chí rất quan trọng. Đây cũng là
+              điểm mạnh của nhiều dòng đá tự nhiên hiện nay.
+            </p>
+
+            <p>
+              Các loại đá băm mặt, khò lửa hoặc chẻ tay có độ nhám tự nhiên giúp
+              tăng ma sát khi di chuyển, hạn chế nguy cơ trơn trượt khi trời mưa
+              hoặc khu vực có nước.
+            </p>
+
+            <p>
+              Trong khi đó, nhiều loại gạch lát sân có bề mặt khá trơn, đặc biệt
+              là gạch bóng hoặc gạch men. Điều này có thể gây mất an toàn cho
+              người già và trẻ nhỏ nếu sử dụng ở khu vực thường xuyên ẩm ướt.
+            </p>
+
+            <p>
+              Chính vì vậy, các công trình hồ bơi hoặc resort thường ưu tiên sử
+              dụng đá tự nhiên để đảm bảo cả yếu tố thẩm mỹ lẫn an toàn.
+            </p>
+
+            <h2>4. Khả năng giữ vệ sinh và bảo trì</h2>
+
+            <p>
+              Một ưu điểm khác của đá tự nhiên là khả năng giữ vẻ đẹp ổn định
+              theo thời gian. Nhiều dòng đá ít bám bẩn, dễ vệ sinh và không bị
+              xuống màu nhanh.
+            </p>
+
+            <p>
+              Với gạch lát sân, sau một thời gian sử dụng ngoài trời, bề mặt
+              gạch có thể xuất hiện rong rêu hoặc bong lớp men khiến việc vệ
+              sinh khó khăn hơn.
+            </p>
+
+            <p>
+              Ngoài ra, nếu thi công đúng kỹ thuật, đá tự nhiên còn giúp hạn chế
+              tình trạng lún nứt nền sân so với nhiều loại gạch thông thường.
+            </p>
+
+            <h2>5. Chi phí đầu tư ban đầu và lâu dài</h2>
+
+            <p>
+              Xét về chi phí ban đầu, gạch lát sân thường có giá thấp hơn đá tự
+              nhiên. Đây là lý do nhiều công trình phổ thông lựa chọn gạch để
+              tiết kiệm ngân sách.
+            </p>
+
+            <p>
+              Tuy nhiên nếu xét trong thời gian dài, đá tự nhiên lại mang tính
+              kinh tế hơn nhờ tuổi thọ cao và ít phải thay thế sửa chữa. Nhiều
+              công trình sử dụng đá tự nhiên sau hơn 10 năm vẫn giữ được vẻ đẹp
+              gần như ban đầu.
+            </p>
+
+            <p>
+              Trong khi đó, gạch lát sân có thể cần thay mới sau vài năm nếu bị
+              nứt, bong men hoặc xuống màu.
+            </p>
+
+            <div class="highlight-box">
+              <p>
+                Đầu tư đá tự nhiên có thể cao hơn lúc ban đầu nhưng mang lại giá
+                trị sử dụng và thẩm mỹ lâu dài hơn rất nhiều.
+              </p>
+            </div>
+
+            <h2>6. Nên chọn đá lát sân hay gạch lát sân?</h2>
+
+            <p>
+              Nếu bạn đang tìm kiếm một vật liệu có độ bền cao, vẻ đẹp sang
+              trọng và sử dụng ổn định trong nhiều năm thì đá tự nhiên là lựa
+              chọn rất đáng cân nhắc.
+            </p>
+
+            <p>
+              Đặc biệt với các công trình như biệt thự, villa, quán cafe sân
+              vườn, khu nghỉ dưỡng hoặc hồ bơi, đá tự nhiên sẽ giúp nâng tầm
+              toàn bộ không gian và tạo cảm giác cao cấp hơn rõ rệt.
+            </p>
+
+            <p>
+              Trong trường hợp cần tối ưu ngân sách ngắn hạn, gạch lát sân vẫn
+              là giải pháp phù hợp. Tuy nhiên về lâu dài, đá tự nhiên thường
+              mang lại hiệu quả kinh tế và giá trị thẩm mỹ tốt hơn.
+            </p>
+
+            <h2>7. Xu hướng sử dụng đá tự nhiên hiện nay</h2>
+
+            <p>
+              Trong vài năm gần đây, xu hướng thiết kế sân vườn theo phong cách
+              gần gũi thiên nhiên ngày càng phổ biến. Chính vì vậy, các dòng đá
+              tự nhiên với màu sắc mộc mạc, sang trọng đang được sử dụng rộng
+              rãi trong nhiều công trình cao cấp.
+            </p>
+
+            <p>
+              Các mẫu đá bazan khò lửa, đá xanh rêu băm mặt hay đá vàng dăm kết
+              không chỉ phù hợp cho sân vườn mà còn được ứng dụng nhiều cho hồ
+              bơi, lối đi, sân thượng và khu vực cảnh quan ngoài trời.
+            </p>
+
+            <div class="contact-box">
+              <h3>Thanh Thanh Tùng Stone</h3>
+              <p>
+                Chuyên cung cấp và thi công đá tự nhiên cao cấp cho sân vườn,
+                resort, biệt thự và các công trình cảnh quan trên toàn quốc.
+              </p>
+
+              <p><i class="fa fa-phone"></i> Hotline: 097 929 8888</p>
+
+              <p>
+                <i class="fa fa-globe"></i>
+                Website:
+                <a class="web" href="https://thanhthanhtungstone.com/">
+                  thanhthanhtungstone.com
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="main-footer">
+      <div class="container">
+        <div class="footer-col">
+          <h3>Về Chúng Tôi</h3>
+          <p>
+            Thanh Thanh Tùng Stone chuyên cung cấp và thi công các dòng đá tự
+            nhiên cao cấp cho các dự án resort và hạ tầng đô thị trọng điểm trên
+            toàn quốc.
+          </p>
+          <div class="social-links">
+            <a
+              href="https://www.facebook.com/thanhthanhtungstone/"
+              target="_blank"
+            >
+              <i class="fab fa-facebook"></i>
+            </a>
+            <a
+              href="https://www.youtube.com/channel/UC8E7mggj7YxDRduZHAtw1xw"
+              target="_blank"
+            >
+              <i class="fab fa-youtube"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Sản Phẩm Chính</h3>
+          <ul>
+            <li>
+              <a href="https://thanhthanhtungstone.com/chat-lieu/da-xanh-den"
+                >Đá xanh đen</a
+              >
+            </li>
+            <li>
+              <a href="https://thanhthanhtungstone.com/chat-lieu/da-xanh-reu"
+                >Đá xanh rêu</a
+              >
+            </li>
+            <li>
+              <a href="https://thanhthanhtungstone.com/chat-lieu/da-bazan"
+                >Đá bazan</a
+              >
+            </li>
+            <li>
+              <a href="https://thanhthanhtungstone.com/chat-lieu/da-soc-dua"
+                >Đá sọc dưa</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://thanhthanhtungstone.com/chat-lieu/da-marble-tu-nhien"
+                >Đá marble</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Liên Hệ</h3>
+          <p><i class="fa fa-map-marker-alt"></i> Trịnh Huy Quang, Thanh Hóa</p>
+          <p><i class="fa fa-phone"></i> 097 929 8888</p>
+          <p><i class="fa fa-envelope"></i> thanhthanhtungstones@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Thanh Thanh Tùng Stone.</p>
+      </div>
+    </footer>
+  </body>
+</html>
